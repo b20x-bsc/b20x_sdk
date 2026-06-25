@@ -1,0 +1,66 @@
+# B20X BSC-only genesis pack.
+# Private keys never belong in this file. Use BSC_PRIVATE_KEY in your shell.
+
+name = "B20 Prime"
+symbol = "B20P"
+decimals = 18
+
+# Human units. The CLI multiplies by 10^decimals.
+supply_cap_units = "1000000000"
+initial_supply_units = "1000000000"
+
+# BSC creator addresses. Replace before signing a real launch.
+admin = "0x1111111111111111111111111111111111111111"
+initial_receiver = "0x1111111111111111111111111111111111111111"
+
+contract_uri = "ipfs://replace-with-token-metadata"
+
+# Optional create2 salt. Leave blank and the CLI derives one from name + symbol.
+salt = ""
+
+[b20x]
+concept = "B20"
+chain_lock = "BSC_ONLY"
+genesis_schema = "b20x.bsc.genesis.v1"
+attestation = "SkillRoyalty"
+
+[deploy]
+chain_id = 56
+rpc_url_env = "BSC_RPC_URL"
+private_key_env = "BSC_PRIVATE_KEY"
+
+[goplus]
+enabled = true
+base_url = "https://api.gopluslabs.io/api/v1/token_security"
+
+[fourmeme]
+mode = "fourmeme_openfour_skillroyalty"
+skill = "GoPlus SkillRoyalty"
+create_url = "https://four.meme/zh-TW/create-token"
+
+[openfour]
+# Four.meme page-source defaults observed on BSC. Treat as configurable.
+registry = "0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94"
+core = "0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3"
+fee_router = "0x7383B244B416Db16Aa9dd0AB7C296Aa60255B9A2"
+tools = "0x97DA82f56FEF1A0B974587a48135fa9dA2A4E905"
+
+# Replace this with the GoPlus SkillRoyalty contract/proxy used by the Four.meme OpenFour route.
+goplus_skill_royalty = "0x0000000000000000000000000000000000000001"
+royalty_wallet = "0x1111111111111111111111111111111111111111"
+
+# 100 bps = 1%. OpenFour SkillRoyalty launches use 100-1000 bps (1%-10%).
+buy_tax_bps = 100
+sell_tax_bps = 100
+royalty_bps = 100
+
+# Distribution cannot exceed 10000 bps total.
+liquidity_bps = 1000
+marketing_bps = 0
+development_bps = 0
+community_bps = 0
+
+allowlist_root = "0x0000000000000000000000000000000000000000000000000000000000000000"
+manifest_digest = "0x0000000000000000000000000000000000000000000000000000000000000000"
+metadata_digest = "0x0000000000000000000000000000000000000000000000000000000000000000"
+require_goplus_auth = true

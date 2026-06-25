@@ -1,0 +1,19 @@
+{
+  "chain_id": 56,
+  "collection": "b20x-bsc-genesis",
+  "name": "B20 Prime",
+  "symbol": "B20P",
+  "ca": "0x________________________________________",
+  "creator_wallet": "0x________________________________________",
+  "launch_tx": "0x________________________________________",
+  "manifest_digest": "0x________________________________________",
+  "metadata_digest": "0x________________________________________",
+  "buy_tax_bps": 100,
+  "sell_tax_bps": 100,
+  "skillroyalty": "enabled",
+  "signature": "0x________________________________________",
+  "verification_status": "pending",
+  "scanner_status": "pending",
+  "collection_status": "queued",
+  "created_at": "2026-06-24T00:00:00+08:00"
+}

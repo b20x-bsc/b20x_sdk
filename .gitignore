@@ -1,0 +1,9 @@
+/target/
+node_modules/
+assets/
+out/
+cache/
+/.env
+/.env.*
+!.env.example
+config/token.toml

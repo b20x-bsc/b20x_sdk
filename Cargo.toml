@@ -1,0 +1,10 @@
+[package]
+name = "b20x-sdk"
+version = "0.1.0"
+edition = "2021"
+description = "Local CLI for B20X BSC launch packets and registry preparation"
+license = "MIT"
+
+[[bin]]
+name = "b20x"
+path = "src/main.rs"

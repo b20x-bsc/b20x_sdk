@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>B20X BSC Genesis Pack</title>
+    <link rel="stylesheet" href="./openfour-config.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">B20X</div>
+        <div>
+          <strong>B20X</strong>
+          <span>BSC Genesis Pack</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="ghost-button" type="button" data-copy="#tomlOutput">Copy Config</button>
+        <button class="primary-button" type="button" data-copy="#commandOutput">Copy Pack Cmd</button>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero">
+        <h1>Create B20 Genesis</h1>
+        <p>BSC-only packet with salted manifest and SkillRoyalty attestation.</p>
+      </section>
+
+      <section class="deploy-layout">
+        <form class="deploy-form" id="configForm">
+          <label class="upload-box">
+            <input name="logo" type="file" accept="image/png,image/jpeg,image/webp,image/gif" />
+            <span class="upload-symbol" aria-hidden="true"></span>
+            <strong>JPEG / PNG, 1MB max</strong>
+          </label>
+
+          <div class="form-stack">
+            <label class="field">
+              <span>Token name</span>
+              <input name="name" value="B20X Demo" autocomplete="off" />
+            </label>
+
+            <label class="field symbol-field">
+              <span>$</span>
+              <input name="symbol" value="B20X" autocomplete="off" />
+            </label>
+
+            <label class="chain-select">
+              <span class="coin-dot" aria-hidden="true"></span>
+              <strong>BSC</strong>
+              <small>Chain locked</small>
+            </label>
+
+            <details class="details-block">
+              <summary>
+                <span class="globe" aria-hidden="true"></span>
+                <strong>Description & Social</strong>
+                <small>Website, X, Telegram</small>
+              </summary>
+              <div class="details-body">
+                <label class="field">
+                  <span>Description</span>
+                  <textarea name="description">B20X genesis token sealed by salted metadata, bps tax vector, and SkillRoyalty attestation on BSC.</textarea>
+                </label>
+                <div class="social-grid">
+                  <label class="field"><span>Website</span><input name="website" placeholder="https://" /></label>
+                  <label class="field"><span>X</span><input name="twitter" placeholder="https://x.com/" /></label>
+                  <label class="field"><span>Telegram</span><input name="telegram" placeholder="https://t.me/" /></label>
+                </div>
+              </div>
+            </details>
+
+            <section class="tax-card">
+              <div>
+                <h2>Custom tax</h2>
+                <p>BSC chain lock and SkillRoyalty attestation stay fixed.</p>
+              </div>
+              <label class="field compact-field">
+                <span>Tax (%)</span>
+                <input name="customTax" type="number" min="1" max="10" step="0.1" value="1" />
+              </label>
+            </section>
+          </div>
+
+          <input name="decimals" type="hidden" value="18" />
+          <input name="supplyCap" type="hidden" value="1000000000" />
+          <input name="initialSupply" type="hidden" value="1000000000" />
+          <input name="admin" type="hidden" value="0x1111111111111111111111111111111111111111" />
+          <input name="initialReceiver" type="hidden" value="0x1111111111111111111111111111111111111111" />
+          <input name="contractURI" type="hidden" value="ipfs://replace-with-token-metadata" />
+          <input name="registry" type="hidden" value="0x912CEf0C3aE9Ab6eB3Ec87cab69371cFb317Ab94" />
+          <input name="core" type="hidden" value="0xebe7b6C1089D9F72aD07f34E36d898e44E5e27f3" />
+          <input name="feeRouter" type="hidden" value="0x7383B244B416Db16Aa9dd0AB7C296Aa60255B9A2" />
+          <input name="tools" type="hidden" value="0x97DA82f56FEF1A0B974587a48135fa9dA2A4E905" />
+          <input name="goplusSkill" type="hidden" value="0x0000000000000000000000000000000000000001" />
+          <input name="royaltyWallet" type="hidden" value="0x1111111111111111111111111111111111111111" />
+          <input name="liquidity" type="hidden" value="100" />
+          <input name="marketing" type="hidden" value="0" />
+          <input name="development" type="hidden" value="0" />
+          <input name="community" type="hidden" value="0" />
+          <input name="allowlistRoot" type="hidden" value="0x0000000000000000000000000000000000000000000000000000000000000000" />
+          <input name="requireGoplus" type="checkbox" checked hidden />
+        </form>
+
+        <aside class="preview-card">
+          <div class="preview-head">
+            <div class="preview-logo" aria-hidden="true"></div>
+            <div>
+              <h2 id="previewName">Token Name</h2>
+              <p><span id="previewSymbol">$SYMBOL</span> · <span class="coin-dot small-dot" aria-hidden="true"></span> BSC</p>
+            </div>
+          </div>
+          <div class="liquidity-bar" aria-hidden="true"></div>
+          <dl>
+            <div><dt>Liquidity Pool</dt><dd>100%</dd></div>
+            <div><dt>Fees</dt><dd id="previewFees">1% custom tax</dd></div>
+            <div><dt>Template</dt><dd>B20X BSC + SkillRoyalty</dd></div>
+          </dl>
+          <button class="deploy-button" type="button" data-copy="#commandOutput">Generate Pack</button>
+        </aside>
+      </section>
+
+      <section class="output-dock">
+        <div class="output-tabs">
+          <button class="active" type="button" data-tab="toml">config</button>
+          <button type="button" data-tab="commands">commands</button>
+          <button type="button" data-tab="manifest">manifest</button>
+        </div>
+        <input id="saltOutput" hidden readonly />
+        <input id="manifestDigestOutput" hidden readonly />
+        <input id="metadataDigestOutput" hidden readonly />
+        <input id="evidenceHashOutput" hidden readonly />
+        <span id="authState" hidden>Config ready</span>
+        <pre id="tomlOutput"></pre>
+        <pre id="commandOutput" hidden></pre>
+        <pre id="manifestOutput" hidden></pre>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./openfour-config.js"></script>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "name": "b20x-genesis-sdk-tools",
+  "version": "0.1.0",
+  "description": "Local helpers for B20X BSC launch packets and signed registry submission",
+  "type": "module",
+  "scripts": {
+    "b20x:create": "node scripts/openfour-skillroyalty-create.mjs",
+    "openfour:create": "node scripts/openfour-skillroyalty-create.mjs",
+    "registry:sync-wallet": "node scripts/registry-sync-wallet.mjs",
+    "registry:submit": "node scripts/registry-submit.mjs",
+    "check:registry": "node --check scripts/registry-sync-wallet.mjs && node --check scripts/registry-submit.mjs && node --check scripts/openfour-skillroyalty-create.mjs",
+    "check:registry-submit": "node --check scripts/registry-submit.mjs"
+  },
+  "dependencies": {
+    "ethers": "^6.13.5"
+  }
+}
